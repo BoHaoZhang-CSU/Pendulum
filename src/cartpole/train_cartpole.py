@@ -1,6 +1,5 @@
 """使用 Stable-Baselines3 的 PPO 训练旋转倒立摆。"""
 
-from pathlib import Path
 from datetime import datetime
 from uuid import uuid4
 
@@ -9,9 +8,8 @@ from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.callbacks import CheckpointCallback
 import torch
 
-from cartpole_env import CartPoleEnv
-
-OUTPUT_DIR = Path(__file__).resolve().parent / "outputs" / "cartpole_ppo"
+from .cartpole_env import CartPoleEnv
+from .paths import OUTPUT_DIR
 
 
 def main():

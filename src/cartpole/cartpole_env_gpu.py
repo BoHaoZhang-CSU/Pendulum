@@ -1,13 +1,11 @@
 """在 GPU 上创建多个旋转倒立摆仿真环境。"""
 
-from pathlib import Path
-
 import mujoco
 import mujoco_warp as mjw
 import warp as wp
 
 
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "cartpole.xml"
+from .paths import MODEL_PATH
 
 @wp.kernel
 def set_motor_torque(

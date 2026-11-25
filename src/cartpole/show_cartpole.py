@@ -1,12 +1,10 @@
 """在 MuJoCo 窗口中显示水平转臂和被动摆杆。"""
 import time
-from pathlib import Path
 
 import mujoco
 import mujoco.viewer
 
-
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "cartpole.xml"
+from .paths import MODEL_PATH
 
 
 def main():

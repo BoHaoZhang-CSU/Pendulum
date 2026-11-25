@@ -1,22 +1,14 @@
 """加载训练好的 PPO 模型，在 MuJoCo 窗口中观察它控制倒立摆。"""
 import time
-from pathlib import Path
 
 import mujoco.viewer
 from stable_baselines3 import PPO
 
-from cartpole_env import CartPoleEnv
-
+from .cartpole_env import CartPoleEnv
+from .paths import DEFAULT_CHECKPOINT
 
 # 改成要观看的模型文件；也可以填写 checkpoints 文件夹里的 .zip 文件。
-MODEL_PATH = (
-    Path(__file__).resolve().parent
-    / "outputs"
-    / "cartpole_ppo"
-    / "20261115_180034_abbc7c08"
-    / "checkpoints"
-    / "ppo_cartpole_500000_steps.zip"
-)
+MODEL_PATH = DEFAULT_CHECKPOINT
 
 
 def main():

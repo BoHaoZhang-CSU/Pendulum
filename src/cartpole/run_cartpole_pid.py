@@ -1,12 +1,11 @@
 """旋转倒立摆：中心电机先摆起被动摆杆，再维持竖直。"""
 import math
 import time
-from pathlib import Path
 
 import mujoco
 import mujoco.viewer
 
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "cartpole.xml"
+from .paths import MODEL_PATH
 
 
 def main():

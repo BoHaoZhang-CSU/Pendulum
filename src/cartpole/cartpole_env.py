@@ -1,13 +1,11 @@
 """把 MuJoCo 旋转倒立摆封装成 Gymnasium 环境。"""
 
-from pathlib import Path
-
 import gymnasium as gym
 from gymnasium import spaces
 import mujoco
 import numpy as np
 
-MODEL_PATH = Path(__file__).resolve().parent / "models" / "cartpole.xml"
+from .paths import MODEL_PATH
 
 
 class CartPoleEnv(gym.Env):

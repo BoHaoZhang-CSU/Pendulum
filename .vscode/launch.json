@@ -21,7 +21,7 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "Pendulum PPO 训练（100 万步）",
+            "name": "Pendulum PPO 训练",
             "type": "debugpy",
             "request": "launch",
             "module": "pendulum.train_pendulum",

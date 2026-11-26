@@ -20,3 +20,29 @@ outputs/
 .idea/
 .DS_Store
 Thumbs.db
+# 测试与覆盖率
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Python 工具缓存
+.pyre/
+.pytype/
+.dmypy.json
+dmypy.json
+
+# 临时文件
+*.log
+*.swp
+*.swo
+*~
+
+# Windows / macOS 系统文件
+Desktop.ini
+$RECYCLE.BIN/
+.AppleDouble
+.LSOverride

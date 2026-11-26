@@ -4,25 +4,8 @@
     // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
-
         {
-            "name": "Pendulum 训练",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "pendulum.train_pendulum",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal"
-        },
-        {
-            "name": "Pendulum PPO 查看",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "pendulum.show_pendulum_ppo",
-            "cwd": "${workspaceFolder}",
-            "console": "integratedTerminal"
-        },
-        {
-            "name": "Pendulum 无策略查看",
+            "name": "Pendulum 无策略仿真",
             "type": "debugpy",
             "request": "launch",
             "module": "pendulum.show_pendulum",
@@ -30,10 +13,18 @@
             "console": "integratedTerminal"
         },
         {
-            "name": "Pendulum 托管 Viewer",
+            "name": "Pendulum PPO 演示",
             "type": "debugpy",
             "request": "launch",
-            "module": "pendulum.show_pendulum_managed",
+            "module": "pendulum.show_pendulum_ppo",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Pendulum PPO 训练（100 万步）",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pendulum.train_pendulum",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         }

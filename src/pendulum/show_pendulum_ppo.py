@@ -22,11 +22,6 @@ def main():
         print("关闭 MuJoCo 窗口结束；每个回合结束后自动重新开始。")
 
         with mujoco.viewer.launch_passive(env.model, env.data) as viewer:
-            viewer.cam.lookat[:] = [0, 0, 1.6]
-            viewer.cam.distance = 5.5
-            viewer.cam.azimuth = 135
-            viewer.cam.elevation = -20
-            viewer.opt.frame = mujoco.mjtFrame.mjFRAME_WORLD
 
             while viewer.is_running():
                 started = time.perf_counter()
@@ -44,6 +39,8 @@ def main():
 
                 # 一个环境步包含 frame_skip 个物理小步，按仿真时间控制播放速度。
                 step_time = env.model.opt.timestep * env.frame_skip
+                
+                
                 remaining = step_time - (time.perf_counter() - started)
                 if remaining > 0:
                     time.sleep(remaining)

@@ -16,6 +16,7 @@ def main():
     # 每次运行使用独立目录；随机后缀也避免同一时刻启动时重名。
     run_name = f"{datetime.now():%Y%m%d_%H%M%S}_{uuid4().hex[:8]}"
     run_dir = OUTPUT_DIR / run_name
+    # parents=True 会创建缺失的上级目录；exist_ok=False 会在目录已存在时报错，避免覆盖已有结果。
     run_dir.mkdir(parents=True, exist_ok=False)
 
     env = PendulumEnv()
@@ -26,7 +27,7 @@ def main():
     model = PPO(
         policy="MlpPolicy",
         env=env,
-        verbose=1,
+        verbose=1,  # 在终端输出训练日志。
         device="cpu",
         tensorboard_log=str(run_dir / "tensorboard"),
         policy_kwargs={
@@ -47,6 +48,7 @@ def main():
     model.learn(total_timesteps=1_000_000, callback=checkpoint_callback)
 
     model.save(run_dir / "ppo_pendulum")
+    
     env.close()
 
     print(f"训练完成，模型保存在：{run_dir / 'ppo_pendulum.zip'}")

@@ -103,7 +103,6 @@ class PendulumEnv(gym.Env):
         # PPO 输出 -1～1，映射到 XML 中电机允许的力矩范围。
         action_value = float(np.clip(action[0], -1.0, 1.0))
         low, high = self.model.actuator_ctrlrange[self.motor_id]
-
         torque = low + (action_value + 1.0) * 0.5 * (high - low)
         self.data.ctrl[self.motor_id] = torque
 

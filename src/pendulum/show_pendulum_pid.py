@@ -5,7 +5,7 @@ import time
 import mujoco
 import mujoco.viewer
 
-from .paths import MODEL_PATH
+from .config import MODEL_PATH
 
 
 def main():

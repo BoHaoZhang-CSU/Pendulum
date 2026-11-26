@@ -5,7 +5,7 @@ import mujoco_warp as mjw
 import warp as wp
 
 
-from .paths import MODEL_PATH
+from .config import MODEL_PATH
 
 @wp.kernel
 def set_motor_torque(
@@ -19,7 +19,7 @@ def set_motor_torque(
     ctrl[env_id, 0] = torque
 
 
-class CartPoleGpuEnv:
+class PendulumGpuEnv:
     """一批并行运行的旋转倒立摆。"""
 
     def __init__(self, n_envs=128):
@@ -59,7 +59,7 @@ class CartPoleGpuEnv:
         
 
 if __name__ == "__main__":
-    env = CartPoleGpuEnv(n_envs=128)
+    env = PendulumGpuEnv(n_envs=128)
 
     print("GPU 设备：", env.device)
     print("环境数量：", env.n_envs)

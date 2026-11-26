@@ -5,10 +5,10 @@ from gymnasium import spaces
 import mujoco
 import numpy as np
 
-from .paths import MODEL_PATH
+from .config import MODEL_PATH
 
 
-class CartPoleEnv(gym.Env):
+class PendulumEnv(gym.Env):
     """用中心电机控制旋转倒立摆。"""
 
     def __init__(self):

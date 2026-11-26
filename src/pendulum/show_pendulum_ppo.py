@@ -4,15 +4,15 @@ import time
 import mujoco.viewer
 from stable_baselines3 import PPO
 
-from .cartpole_env import CartPoleEnv
-from .paths import DEFAULT_CHECKPOINT
+from .pendulum_env import PendulumEnv
+from .config import DEFAULT_CHECKPOINT
 
 # 改成要观看的模型文件；也可以填写 checkpoints 文件夹里的 .zip 文件。
 MODEL_PATH = DEFAULT_CHECKPOINT
 
 
 def main():
-    env = CartPoleEnv()
+    env = PendulumEnv()
     try:
         model = PPO.load(MODEL_PATH, device="cpu")
         observation, _ = env.reset(seed=42)

@@ -8,8 +8,8 @@ from stable_baselines3.common.env_checker import check_env
 from stable_baselines3.common.callbacks import CheckpointCallback
 import torch
 
-from .cartpole_env import CartPoleEnv
-from .paths import OUTPUT_DIR
+from .pendulum_env import PendulumEnv
+from .config import OUTPUT_DIR
 
 
 def main():
@@ -18,7 +18,7 @@ def main():
     run_dir = OUTPUT_DIR / run_name
     run_dir.mkdir(parents=True, exist_ok=False)
 
-    env = CartPoleEnv()
+    env = PendulumEnv()
 
     # 先检查环境的输入输出是否符合 Stable-Baselines3 的要求。
     check_env(env)
@@ -41,15 +41,15 @@ def main():
     checkpoint_callback = CheckpointCallback(
         save_freq=10_000,
         save_path=str(run_dir / "checkpoints"),
-        name_prefix="ppo_cartpole",
+        name_prefix="ppo_pendulum",
     )
     # 先用这组步数做首次实验，效果需要实际观察。
     model.learn(total_timesteps=1_000_000, callback=checkpoint_callback)
 
-    model.save(run_dir / "ppo_cartpole")
+    model.save(run_dir / "ppo_pendulum")
     env.close()
 
-    print(f"训练完成，模型保存在：{run_dir / 'ppo_cartpole.zip'}")
+    print(f"训练完成，模型保存在：{run_dir / 'ppo_pendulum.zip'}")
 
 
 if __name__ == "__main__":

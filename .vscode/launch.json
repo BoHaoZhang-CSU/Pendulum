@@ -6,25 +6,34 @@
     "configurations": [
 
         {
-            "name": "Python 调试程序: 当前文件",
+            "name": "Pendulum 训练",
             "type": "debugpy",
             "request": "launch",
-            "program": "${file}",
-            "console": "integratedTerminal"
-        },
-        {
-            "name": "CartPole 训练",
-            "type": "debugpy",
-            "request": "launch",
-            "module": "cartpole.train_cartpole",
+            "module": "pendulum.train_pendulum",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         },
         {
-            "name": "CartPole ppo 查看",
+            "name": "Pendulum PPO 查看",
             "type": "debugpy",
             "request": "launch",
-            "module": "cartpole.show_cartpole_ppo",
+            "module": "pendulum.show_pendulum_ppo",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Pendulum 无策略查看",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pendulum.show_pendulum",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Pendulum 托管 Viewer",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pendulum.show_pendulum_managed",
             "cwd": "${workspaceFolder}",
             "console": "integratedTerminal"
         }

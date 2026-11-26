@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pendulum-cartpole"
+name = "pendulum"
 version = "0.1.0"
 description = "MuJoCo rotary inverted pendulum example"
 
@@ -14,4 +14,4 @@ package-dir = {"" = "src"}
 where = ["src"]
 
 [tool.setuptools.package-data]
-cartpole = ["models/*.xml"]
+pendulum = ["models/*.xml"]

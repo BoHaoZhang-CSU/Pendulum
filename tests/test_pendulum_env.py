@@ -2,13 +2,13 @@ import unittest
 
 import numpy as np
 
-from cartpole.cartpole_env import CartPoleEnv
-from cartpole.paths import MODEL_PATH
+from pendulum.config import MODEL_PATH
+from pendulum.pendulum_env import PendulumEnv
 
 
-class CartPoleEnvTests(unittest.TestCase):
+class PendulumEnvTests(unittest.TestCase):
     def test_reset_and_step_return_gymnasium_values(self):
-        env = CartPoleEnv()
+        env = PendulumEnv()
         self.addCleanup(env.close)
 
         observation, info = env.reset(seed=42)

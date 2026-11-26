@@ -17,8 +17,8 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs" / "pendulum_ppo"
 DEFAULT_CHECKPOINT = (
     PROJECT_ROOT
     / "outputs"
-    / "cartpole_ppo"
+    / "pendulum_ppo"
     / "20261115_180034_abbc7c08"
     / "checkpoints"
-    / "ppo_cartpole_500000_steps.zip"
+    / "ppo_pendulum_500000_steps.zip"
 )

@@ -13,39 +13,34 @@ MODEL_PATH = DEFAULT_CHECKPOINT
 
 def main():
     env = PendulumEnv()
-    try:
-        model = PPO.load(MODEL_PATH, device="cpu")
-        observation, _ = env.reset(seed=42)
-        episode_reward = 0.0
+    model = PPO.load(MODEL_PATH, device="cpu")
+    observation, _ = env.reset(seed=42)
+   
 
-        print(f"正在观看模型：{MODEL_PATH}")
-        print("关闭 MuJoCo 窗口结束；每个回合结束后自动重新开始。")
+    print(f"正在观看模型：{MODEL_PATH}")
+    print("关闭 MuJoCo 窗口结束；每个回合结束后自动重新开始。")
 
-        with mujoco.viewer.launch_passive(env.model, env.data) as viewer:
+    with mujoco.viewer.launch_passive(env.model, env.data) as viewer:
+        while viewer.is_running():
+            started = time.perf_counter()
 
-            while viewer.is_running():
-                started = time.perf_counter()
+            # deterministic=True 使用策略的确定性动作，便于比较 checkpoint。
+            action, _ = model.predict(observation, deterministic=True)
+            
+            observation, reward, terminated, truncated, _ = env.step(action)
+            
+            viewer.sync()
 
-                # deterministic=True 使用策略的确定性动作，便于比较 checkpoint。
-                action, _ = model.predict(observation, deterministic=True)
-                observation, reward, terminated, truncated, _ = env.step(action)
-                episode_reward += reward
-                viewer.sync()
+            if terminated or truncated:
+                print(f"回合结束!", flush=True)
+                observation, _ = env.reset()
 
-                if terminated or truncated:
-                    print(f"回合结束，总奖励：{episode_reward:.2f}", flush=True)
-                    observation, _ = env.reset()
-                    episode_reward = 0.0
 
-                # 一个环境步包含 frame_skip 个物理小步，按仿真时间控制播放速度。
-                step_time = env.model.opt.timestep * env.frame_skip
-                
-                
-                remaining = step_time - (time.perf_counter() - started)
-                if remaining > 0:
-                    time.sleep(remaining)
-    finally:
-        env.close()
+            # 一个环境步包含 frame_skip 个物理小步，按仿真时间控制播放速度。
+            step_time = env.model.opt.timestep * env.frame_skip
+            remaining = step_time - (time.perf_counter() - started)
+            if remaining > 0:
+                time.sleep(remaining)
 
 
 if __name__ == "__main__":

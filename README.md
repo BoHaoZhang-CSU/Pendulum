@@ -1,45 +1,73 @@
 # 旋转倒立摆
 
-使用 MuJoCo 模拟旋转倒立摆：中心电机驱动水平臂，摆杆通过被动关节连接。
+这是一个用 MuJoCo 模拟旋转倒立摆的入门项目。
 
-## 项目结构
+## 1. 安装 uv
 
-- `src/pendulum/pendulum_env.py`：Gymnasium 环境，供 Stable-Baselines3 PPO 使用。
-- `src/pendulum/show_pendulum.py`：无策略展示，使用 MuJoCo 托管 Viewer。
-- `src/pendulum/show_pendulum_ppo.py`：观看 PPO 策略，回合结束后自动重置并显示奖励。
-- `src/pendulum/train_pendulum.py`：PPO 训练入口。
-- `src/pendulum/models/pendulum.xml`：MuJoCo 模型，包含可切换的固定相机。
-- `src/pendulum/config.py`：模型、训练输出和默认 checkpoint 路径。
+在 PowerShell 中运行以下命令安装 uv：
 
-旧模型和 checkpoint 保留在 `outputs/cartpole_ppo`；新训练结果保存在 `outputs/pendulum_ppo`。
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
 
-## 环境安装
+安装后检查：
 
-在项目根目录运行以下 PowerShell 命令：
+```powershell
+uv --version
+```
+
+如果提示找不到 `uv`，关闭并重新打开 PowerShell 再试。
+
+## 2. 创建 Python 环境并安装项目
+
+打开 PowerShell，先进入项目根目录（包含 `pyproject.toml` 的目录），然后逐条运行：
 
 ```powershell
 uv venv --python 3.11
-.venv\Scripts\Activate.ps1
-uv pip install -r requirements.txt
-uv pip install -e .
+uv pip install --python .venv\Scripts\python.exe -r requirements.txt
+uv pip install --python .venv\Scripts\python.exe -e .
 ```
 
-在 VS Code 中选择项目的 `.venv\Scripts\python.exe` 作为 Python 解释器。
+依赖和项目会安装到当前项目的 `.venv` 虚拟环境中。
 
-## 运行
+## 3. 运行仿真并查看效果
+
+运行无策略仿真：
 
 ```powershell
-# 无策略仿真展示
-python -m pendulum.show_pendulum
-
-# 观看 PPO 策略
-python -m pendulum.show_pendulum_ppo
-
-# 开始训练（共 100 万步）
-python -m pendulum.train_pendulum
-
-# 查看 TensorBoard
-python -m tensorboard.main --logdir outputs/pendulum_ppo
+.\.venv\Scripts\python.exe -m pendulum.show_pendulum
 ```
 
-无策略展示使用 MuJoCo 托管 Viewer；按 `]` 切换到 XML 中定义的固定相机，按 `Esc` 返回自由相机。PPO 查看器使用被动 Viewer，以便运行策略、按回合重置环境并打印回合奖励。默认 checkpoint 路径定义在 `src/pendulum/config.py`。
+MuJoCo 窗口打开后，按 `]` 切换到模型里的固定相机，按 `Esc` 返回自由视角；关闭窗口即可结束。
+
+## 4. 训练 PPO 并查看 TensorBoard
+
+开始训练（共 100 万步，可能需要较长时间）：
+
+```powershell
+.\.venv\Scripts\python.exe -m pendulum.train_pendulum
+```
+
+训练完成后，终端会显示模型保存路径。新训练结果和日志位于 `outputs\pendulum_ppo`。
+
+另开一个 PowerShell 窗口，在项目根目录运行 TensorBoard：
+
+```powershell
+.\.venv\Scripts\python.exe -m tensorboard.main --logdir outputs\pendulum_ppo
+```
+
+然后用浏览器打开 <http://localhost:6006>。
+
+## 观看已训练的 PPO 模型
+
+```powershell
+.\.venv\Scripts\python.exe -m pendulum.show_pendulum_ppo
+```
+
+此命令需要已有的模型文件。模型路径由 `src\pendulum\config.py` 中的 `DEFAULT_CHECKPOINT` 指定；如果文件不存在，把它改成训练完成时终端显示的 `ppo_pendulum.zip` 路径，再运行命令。
+
+## 在 VS Code 中运行
+
+1. 按 `Ctrl+Shift+P`，选择 **Python: Select Interpreter**。
+2. 选择项目里的 `.venv\Scripts\python.exe`。
+3. 打开“运行和调试”，选择无策略仿真、PPO 演示或 PPO 训练，然后按 `F5`。

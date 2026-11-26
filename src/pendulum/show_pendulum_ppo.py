@@ -14,7 +14,7 @@ MODEL_PATH = DEFAULT_CHECKPOINT
 def main():
     env = PendulumEnv()
     model = PPO.load(MODEL_PATH, device="cpu")
-    observation, _ = env.reset(seed=42)
+    observation, _ = env.reset()
    
 
     print(f"正在观看模型：{MODEL_PATH}")

@@ -15,10 +15,9 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs" / "pendulum_ppo"
 
 # 用于演示的已有 checkpoint；旧训练产物仍保存在 cartpole_ppo 目录。
 DEFAULT_CHECKPOINT = (
-    PROJECT_ROOT
-    / "outputs"
-    / "pendulum_ppo"
-    / "20261115_180034_abbc7c08"
+    OUTPUT_DIR
+    / "20261126_223310_352dcf93"
     / "checkpoints"
-    / "ppo_pendulum_500000_steps.zip"
+    / "ppo_pendulum_400000_steps.zip"
 )
+# outputs\pendulum_ppo\20261126_223310_352dcf93\checkpoints\ppo_pendulum_400000_steps.zip

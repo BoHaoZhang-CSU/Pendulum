@@ -45,7 +45,7 @@ def main():
         name_prefix="ppo_pendulum",
     )
     # 先用这组步数做首次实验，效果需要实际观察。
-    model.learn(total_timesteps=1_000_000, callback=checkpoint_callback)
+    model.learn(total_timesteps=600_000, callback=checkpoint_callback)
 
     model.save(run_dir / "ppo_pendulum")
     

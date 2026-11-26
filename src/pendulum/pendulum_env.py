@@ -86,8 +86,9 @@ class PendulumEnv(gym.Env):
 
         mujoco.mj_resetData(self.model, self.data)
 
-        # 给摆杆一点点随机初始偏角，避免每次完全一样。
-        self.data.qpos[self.pendulum_pos] = self.np_random.uniform(-0.02, 0.02)
+        # 随机设置水平臂的初始角度（完整一圈）和摆杆的初始偏角。
+        self.data.qpos[self.arm_pos] = self.np_random.uniform(-np.pi, np.pi)
+        self.data.qpos[self.pendulum_pos] = self.np_random.uniform(-0.35, 0.35)
 
         # 根据新状态更新位置等派生数据。
         mujoco.mj_forward(self.model, self.data)
